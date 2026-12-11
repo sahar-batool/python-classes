@@ -2,48 +2,48 @@
 ## EXAMPLE: successive addition
 #################
 
-# 0.125 is a perfect power of 2
-# x = 0
-# for i in range(10):
-#     x += 0.125
-# print(x == 1.25)
+0.125 is a perfect power of 2
+x = 0
+for i in range(10):
+    x += 0.125
+print(x == 1.25)
 
 #######
 
 # 0.1 is not a perfect power of 2
-# x = 0
-# for i in range(10):
-#     x += 0.1
-# # print(x == 1)
+x = 0
+for i in range(10):
+    x += 0.1
+# print(x == 1)
 
-# print(x, '==', 10*0.1)
+print(x, '==', 10*0.1)
 
 #############
 ## EXAMPLE
 # protip: use Python Tutor to go step-by-step: http://pythontutor.com/
 #############
 
-# x = float(input('Enter a decimal number between 0 and 1: '))
+x = float(input('Enter a decimal number between 0 and 1: '))
 
-# p = 0
-# while ((2**p)*x)%1 != 0:
-#     print(f'Remainder = {str((2**p)*x - int((2**p)*x))}')
-#     p += 1
+p = 0
+while ((2**p)*x)%1 != 0:
+    print(f'Remainder = {str((2**p)*x - int((2**p)*x))}')
+    p += 1
 
-# num = int(x*(2**p))
+num = int(x*(2**p))
 
-# result = ''
-# if num == 0:
-#     result = '0'
-# while num > 0:
-#     result = str(num%2) + result
-#     num = num//2
+result = ''
+if num == 0:
+    result = '0'
+while num > 0:
+    result = str(num%2) + result
+    num = num//2
 
-# for i in range(p - len(result)):
-#     result = '0' + result
+for i in range(p - len(result)):
+    result = '0' + result
 
-# result = result[0:-p] + '.' + result[-p:]
-# print(f'The binary representation of the decimal {str(x)} is {str(result)}')
+result = result[0:-p] + '.' + result[-p:]
+print(f'The binary representation of the decimal {str(x)} is {str(result)}')
 
 
 ################
@@ -107,8 +107,10 @@ else:
     
 #######
 
+######### Floating point precision ###################################
+Floating-point precision is the accuracy with which a computer stores and calculates decimal numbers using binary (0s and 1s).
 
-#################################################
+Some decimal numbers cannot be represented exactly in binary, so tiny rounding errors may occur, such as 0.1 + 0.2 producing 0.30000000000000004.
 ######################## AT HOME ##########################
 #################################################
 # 1. If you are incrementing from 0 by 0.022, how many increments 
@@ -119,7 +121,7 @@ count = 20     # check different numbers here
 for i in range(count):
     x += 0.022 # increment
     print(x)      # check this value for floating point error
-
+###### Expected: 0.110 : Actual:   0.10999999999999999 #############
 
 
 
@@ -136,8 +138,15 @@ while x == n*N:
     print(x)
     x += n
     N += 1
-note that the x and N increments one extra time 
+# note that the x and N increments one extra time 
 print(f'count is {N-1} where {x-n} != {n*(N-1)}')
 
-#################################################
+# #################################################
+############ Finger exercises lecture5########################
+
+my_str = 'abcdefg'
+s = ''
+for i in range(0,len(my_str),2):
+    s += my_str[i]
+print(s)
 
