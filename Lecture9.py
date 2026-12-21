@@ -58,23 +58,6 @@ def quotient_and_remainder(x, y):
 
 
 
-############### YOU TRY IT #####################
-# Write a function that meets these specifications:
-def char_counts(s):
-    """ s is a string of lowercase chars 
-    Returns a tuple where the first value is the 
-    number of vowels in s and the second value 
-    is the number of consonants in s 
-    """
-    # your code here
-
-
-# print(char_counts("abcd"))  # prints (1,3)
-# print(char_counts("zcght"))  # prints (0,5)
-
-##################################################
-
-
 ###################
 ### example of variable number of arguments
 ###################
@@ -262,3 +245,30 @@ def sublist_sum(L):
     
 
 # print(sublist_sum([[1,2], [4,5,6]])) # prints 18
+
+
+#################################################################
+# ##############Finger Exercise Lecture 9#####################
+
+# Implement the function that meets the specifications below:
+
+def dot_product(tA, tB):
+    """
+    tA: a tuple of numbers
+    tB: a tuple of numbers of the same length as tA
+    Assumes tA and tB are the same length.
+    Returns a tuple where the:
+    * first element is the length of one of the tuples
+    * second element is the sum of the pairwise products of tA and tB
+    """
+    total = 0
+    for i in range(len(tA)):
+        total += tA[i] * tB[i]
+        
+    return (len(tA), total)
+
+# Examples:
+tA = (1, 2, 3)
+tB = (4, 5, 6)   
+print(dot_product(tA, tB)) # prints (3,32)
+
