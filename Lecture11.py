@@ -193,26 +193,26 @@
 # # Write down what values each variable has
 # # Draw the memory diagram to help you keep track of aliases and clones
 
-cool = ['blue', 'green']
-warm = ['red', 'yellow', 'orange']
-# print(cool)
-# print(warm)
+# cool = ['blue', 'green']
+# warm = ['red', 'yellow', 'orange']
+# # print(cool)
+# # print(warm)
 
-colors1 = [cool]
+# colors1 = [cool]
 # print(colors1)
-colors1.append(warm)
-print('colors1 = ', colors1)
+# colors1.append(warm)
+# print('colors1 = ', colors1)
 
-colors2 = [['blue', 'green'],
-          ['red', 'yellow', 'orange']]
-print('colors2 =', colors2)
+# colors2 = [['blue', 'green'],
+#           ['red', 'yellow', 'orange']]
+# print('colors2 =', colors2)
 
-warm.remove('red') 
-print('colors1 = ', colors1)
-print('colors2 =', colors2)
+# warm.remove('red') 
+# print('colors1 = ', colors1)
+# print('colors2 =', colors2)
 
-for e in colors1:
-    print('e =', e)
+# for e in colors1:
+#     print('e =', e)
 
 # # for e in colors1:
 # #     if type(e) == list:
@@ -247,11 +247,16 @@ for e in colors1:
 #     """ L is a list of ints
 #         n is a positive int
 #     Mutates L to contain whatever elements L has right now repeated n times. """
-#     # your code here 
+#     # your code here
+#     original = L.copy()
     
-# # Lin = [1,2,3]
-# # repeat(Lin, 3)
-# # print(Lin)    # prints [1, 2, 3, 1, 2, 3, 1, 2, 3]
+#     for i in range(n-1):
+#         L.extend(original)
+
+
+# Lin = [1,2,3]
+# repeat(Lin, 3)
+# print(Lin)    # prints [1, 2, 3, 1, 2, 3, 1, 2, 3]
 
 # # Think about why the following solution does not work!
 # def repeat(L, n):
@@ -315,3 +320,25 @@ for e in colors1:
 # # Lin = [1,2,3]
 # # repeat(Lin, 3)
 # # print(Lin)    # prints [1, 2, 3, 1, 2, 3, 1, 2, 3]
+
+############### Finger Exercise Lecture 11 #######################
+
+########### Implement the function that meets the specifications below: ##############
+
+def remove_and_sort(Lin, k):
+    """ Lin is a list of ints
+        k is an int >= 0
+    Mutates Lin to remove the first k elements in Lin and 
+    then sorts the remaining elements in ascending order.
+    If you run out of items to remove, Lin is mutated to an empty list.
+    Does not return anything.
+    """
+    # Your code here 
+    Lin[:] = Lin[k:]
+    Lin.sort()
+
+# Examples:
+L = [1,6,3]
+k = 1
+remove_and_sort(L, k)
+print(L)
